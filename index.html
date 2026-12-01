@@ -1,12 +1,795 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kaizen App</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#b40019">
+
+<title>Kaizen Submission System</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f4f6;
+    color: #222;
+}
+
+.header {
+    background: #b40019;
+    color: white;
+    padding: 18px 16px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.header p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    opacity: .9;
+}
+
+.container {
+    max-width: 720px;
+    margin: auto;
+    padding: 14px;
+}
+
+.card {
+    background: white;
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.12);
+}
+
+.section-title {
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #b40019;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    margin-top: 14px;
+    margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    font-size: 15px;
+    background: white;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.type-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.type-btn {
+    padding: 13px;
+    border: 1px solid #bbb;
+    background: white;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+}
+
+.type-btn.active {
+    background: #b40019;
+    color: white;
+    border-color: #b40019;
+}
+
+.photo-box {
+    width: 100%;
+    min-height: 160px;
+    border: 2px dashed #bbb;
+    border-radius: 6px;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #fafafa;
+    color: #777;
+    position: relative;
+}
+
+.photo-box img {
+    width: 100%;
+    max-height: 260px;
+    object-fit: contain;
+}
+
+.photo-input {
+    margin-top: 7px;
+}
+
+button.main {
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.save {
+    background: #444;
+    color: white;
+}
+
+.preview {
+    background: #b40019;
+    color: white;
+}
+
+.button-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.status {
+    text-align: center;
+    font-size: 12px;
+    color: #666;
+    margin-top: 12px;
+}
+
+/* Preview */
+
+#previewPage {
+    display: none;
+}
+
+.preview-sheet {
+    background: white;
+    border: 1px solid #aaa;
+    padding: 18px;
+}
+
+.preview-header {
+    background: #b40019;
+    color: white;
+    padding: 13px;
+    font-weight: bold;
+    margin: -18px -18px 18px;
+}
+
+.preview-block {
+    margin-bottom: 16px;
+}
+
+.preview-block strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #777;
+    margin-bottom: 4px;
+}
+
+.preview-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.preview-photos img {
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    border: 1px solid #ddd;
+}
+
+.back {
+    margin-top: 14px;
+    background: #333;
+    color: white;
+}
+
+/* Toast */
+
+#toast {
+    position: fixed;
+    left: 50%;
+    bottom: 25px;
+    transform: translateX(-50%);
+    background: #222;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 5px;
+    display: none;
+    z-index: 20;
+}
+
+@media (max-width: 520px) {
+
+    .container {
+        padding: 10px;
+    }
+
+    .row,
+    .button-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-photos {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 15px;
+    }
+}
+</style>
 </head>
+
 <body>
-  <h1>Kaizen Submission System</h1>
-  <p>Hello abang 😆 Kaizen App is working!</p>
+
+<header class="header">
+    <h1>Kaizen Submission System</h1>
+    <p>Continuous Improvement Submission</p>
+</header>
+
+<!-- FORM -->
+
+<div class="container" id="formPage">
+
+    <div class="card">
+
+        <div class="section-title">
+            Submission Information
+        </div>
+
+        <label>Kaizen Type</label>
+
+        <div class="type-selector">
+            <button type="button"
+                    class="type-btn active"
+                    onclick="selectType('Individual',this)">
+                Individual
+            </button>
+
+            <button type="button"
+                    class="type-btn"
+                    onclick="selectType('Group',this)">
+                Group
+            </button>
+        </div>
+
+        <div class="row">
+
+            <div>
+                <label>Name</label>
+                <input id="name"
+                       placeholder="Enter name">
+            </div>
+
+            <div>
+                <label>Department</label>
+                <input id="department"
+                       placeholder="Department">
+            </div>
+
+        </div>
+
+        <label>Kaizen Title</label>
+
+        <input id="title"
+               placeholder="Example: Improvement of Parts Storage">
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="section-title">
+            Current Situation
+        </div>
+
+        <label>Problem / Current Condition</label>
+
+        <textarea id="problem"
+        placeholder="Describe the current problem or condition..."></textarea>
+
+        <label>Before Photo</label>
+
+        <div class="photo-box" id="beforeBox">
+            No photo selected
+        </div>
+
+        <input class="photo-input"
+               type="file"
+               accept="image/*"
+               capture="environment"
+               onchange="loadPhoto(event,'before')">
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="section-title">
+            Improvement
+        </div>
+
+        <label>Improvement / Countermeasure</label>
+
+        <textarea id="improvement"
+        placeholder="Describe the improvement or countermeasure..."></textarea>
+
+        <label>After Photo</label>
+
+        <div class="photo-box" id="afterBox">
+            No photo selected
+        </div>
+
+        <input class="photo-input"
+               type="file"
+               accept="image/*"
+               capture="environment"
+               onchange="loadPhoto(event,'after')">
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="section-title">
+            Result & Benefit
+        </div>
+
+        <label>Result / Benefit</label>
+
+        <textarea id="benefit"
+        placeholder="Example: Reduce handling time, improve safety, reduce cost..."></textarea>
+
+        <div class="row">
+
+            <div>
+                <label>Estimated Saving (RM)</label>
+                <input id="saving"
+                       type="number"
+                       min="0"
+                       placeholder="0">
+            </div>
+
+            <div>
+                <label>Date</label>
+                <input id="date"
+                       type="date">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="button-grid">
+
+            <button class="main save"
+                    onclick="saveDraft()">
+                Save Draft
+            </button>
+
+            <button class="main preview"
+                    onclick="previewKaizen()">
+                Preview Kaizen
+            </button>
+
+        </div>
+
+        <div class="status">
+            Draft is stored on this device only.
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- PREVIEW -->
+
+<div class="container" id="previewPage">
+
+    <div class="preview-sheet">
+
+        <div class="preview-header">
+            KAIZEN SUBMISSION
+        </div>
+
+        <div class="preview-block">
+            <strong>Submission Type</strong>
+            <span id="pType"></span>
+        </div>
+
+        <div class="row">
+
+            <div class="preview-block">
+                <strong>Name</strong>
+                <span id="pName"></span>
+            </div>
+
+            <div class="preview-block">
+                <strong>Department</strong>
+                <span id="pDepartment"></span>
+            </div>
+
+        </div>
+
+        <div class="preview-block">
+            <strong>Kaizen Title</strong>
+            <span id="pTitle"></span>
+        </div>
+
+        <div class="preview-block">
+            <strong>Current Problem</strong>
+            <span id="pProblem"></span>
+        </div>
+
+        <div class="preview-block">
+            <strong>Improvement / Countermeasure</strong>
+            <span id="pImprovement"></span>
+        </div>
+
+        <div class="preview-photos">
+
+            <div>
+                <strong>BEFORE</strong>
+                <div id="pBefore"></div>
+            </div>
+
+            <div>
+                <strong>AFTER</strong>
+                <div id="pAfter"></div>
+            </div>
+
+        </div>
+
+        <br>
+
+        <div class="preview-block">
+            <strong>Result / Benefit</strong>
+            <span id="pBenefit"></span>
+        </div>
+
+        <div class="preview-block">
+            <strong>Estimated Saving</strong>
+            RM <span id="pSaving"></span>
+        </div>
+
+        <div class="preview-block">
+            <strong>Date</strong>
+            <span id="pDate"></span>
+        </div>
+
+    </div>
+
+    <button class="main back"
+            onclick="backToForm()">
+        Back to Edit
+    </button>
+
+</div>
+
+
+<div id="toast"></div>
+
+
+<script>
+
+let kaizenType = "Individual";
+let beforeImage = "";
+let afterImage = "";
+
+
+/* SET TODAY DATE */
+
+document.getElementById("date").value =
+    new Date().toISOString().split("T")[0];
+
+
+/* KAIZEN TYPE */
+
+function selectType(type,button){
+
+    kaizenType = type;
+
+    document.querySelectorAll(".type-btn")
+    .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+}
+
+
+/* PHOTO */
+
+function loadPhoto(event,type){
+
+    const file = event.target.files[0];
+
+    if(!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = function(e){
+
+        const imageData = e.target.result;
+
+        if(type === "before"){
+
+            beforeImage = imageData;
+
+            document.getElementById("beforeBox").innerHTML =
+            '<img src="' + imageData + '">';
+
+        } else {
+
+            afterImage = imageData;
+
+            document.getElementById("afterBox").innerHTML =
+            '<img src="' + imageData + '">';
+        }
+    };
+
+    reader.readAsDataURL(file);
+}
+
+
+/* SAVE DRAFT */
+
+function saveDraft(){
+
+    const draft = {
+
+        type: kaizenType,
+
+        name:
+        document.getElementById("name").value,
+
+        department:
+        document.getElementById("department").value,
+
+        title:
+        document.getElementById("title").value,
+
+        problem:
+        document.getElementById("problem").value,
+
+        improvement:
+        document.getElementById("improvement").value,
+
+        benefit:
+        document.getElementById("benefit").value,
+
+        saving:
+        document.getElementById("saving").value,
+
+        date:
+        document.getElementById("date").value,
+
+        beforeImage: beforeImage,
+
+        afterImage: afterImage
+    };
+
+    try {
+
+        localStorage.setItem(
+            "kaizenDraft",
+            JSON.stringify(draft)
+        );
+
+        showToast("Draft saved successfully");
+
+    } catch(error) {
+
+        showToast("Unable to save draft");
+    }
+}
+
+
+/* LOAD DRAFT */
+
+function loadDraft(){
+
+    const saved =
+        localStorage.getItem("kaizenDraft");
+
+    if(!saved) return;
+
+    try {
+
+        const draft = JSON.parse(saved);
+
+        kaizenType =
+        draft.type || "Individual";
+
+        document.getElementById("name").value =
+        draft.name || "";
+
+        document.getElementById("department").value =
+        draft.department || "";
+
+        document.getElementById("title").value =
+        draft.title || "";
+
+        document.getElementById("problem").value =
+        draft.problem || "";
+
+        document.getElementById("improvement").value =
+        draft.improvement || "";
+
+        document.getElementById("benefit").value =
+        draft.benefit || "";
+
+        document.getElementById("saving").value =
+        draft.saving || "";
+
+        document.getElementById("date").value =
+        draft.date ||
+        new Date().toISOString().split("T")[0];
+
+        beforeImage =
+        draft.beforeImage || "";
+
+        afterImage =
+        draft.afterImage || "";
+
+        if(beforeImage){
+
+            document.getElementById("beforeBox").innerHTML =
+            '<img src="' + beforeImage + '">';
+        }
+
+        if(afterImage){
+
+            document.getElementById("afterBox").innerHTML =
+            '<img src="' + afterImage + '">';
+        }
+
+        document.querySelectorAll(".type-btn")
+        .forEach(btn => {
+
+            btn.classList.toggle(
+                "active",
+                btn.textContent.trim() === kaizenType
+            );
+
+        });
+
+    } catch(error) {
+
+        console.error("Draft load error");
+
+    }
+}
+
+
+/* PREVIEW */
+
+function previewKaizen(){
+
+    document.getElementById("pType").textContent =
+    kaizenType;
+
+    document.getElementById("pName").textContent =
+    document.getElementById("name").value || "-";
+
+    document.getElementById("pDepartment").textContent =
+    document.getElementById("department").value || "-";
+
+    document.getElementById("pTitle").textContent =
+    document.getElementById("title").value || "-";
+
+    document.getElementById("pProblem").textContent =
+    document.getElementById("problem").value || "-";
+
+    document.getElementById("pImprovement").textContent =
+    document.getElementById("improvement").value || "-";
+
+    document.getElementById("pBenefit").textContent =
+    document.getElementById("benefit").value || "-";
+
+    document.getElementById("pSaving").textContent =
+    document.getElementById("saving").value || "0";
+
+    document.getElementById("pDate").textContent =
+    document.getElementById("date").value || "-";
+
+
+    document.getElementById("pBefore").innerHTML =
+    beforeImage
+    ? '<img src="' + beforeImage + '">'
+    : "No photo";
+
+
+    document.getElementById("pAfter").innerHTML =
+    afterImage
+    ? '<img src="' + afterImage + '">'
+    : "No photo";
+
+
+    document.getElementById("formPage").style.display =
+    "none";
+
+    document.getElementById("previewPage").style.display =
+    "block";
+
+    window.scrollTo(0,0);
+}
+
+
+/* BACK */
+
+function backToForm(){
+
+    document.getElementById("previewPage").style.display =
+    "none";
+
+    document.getElementById("formPage").style.display =
+    "block";
+
+    window.scrollTo(0,0);
+}
+
+
+/* TOAST */
+
+function showToast(message){
+
+    const toast =
+    document.getElementById("toast");
+
+    toast.textContent = message;
+
+    toast.style.display = "block";
+
+    setTimeout(function(){
+
+        toast.style.display = "none";
+
+    },2200);
+}
+
+
+loadDraft();
+
+</script>
+
 </body>
 </html>
