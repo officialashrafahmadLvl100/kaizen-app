@@ -3,90 +3,119 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#a90018">
+<meta name="theme-color" content="#a60018">
 
-<title>Kaizen Submission System</title>
+<title>Kaizen Submission System V3</title>
 
 <style>
 :root {
-    --red: #a90018;
-    --dark-red: #7e0012;
+    --red: #a60018;
+    --dark-red: #750011;
     --black: #202124;
-    --grey: #6b7280;
-    --light-grey: #f1f2f4;
-    --border: #c9cdd2;
+    --dark-grey: #4b4f54;
+    --grey: #73777c;
+    --light-grey: #f0f1f2;
+    --border: #c9cdd1;
     --white: #ffffff;
-    --green: #357a38;
+    --green: #2f7045;
 }
 
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
-    background: #e9ebee;
+    background: #e8eaed;
     color: var(--black);
     font-family: Arial, Helvetica, sans-serif;
 }
 
 button,
 input,
-select,
-textarea {
+textarea,
+select {
     font: inherit;
 }
 
+button {
+    touch-action: manipulation;
+}
+
 .app-header {
-    background: linear-gradient(110deg, var(--dark-red), var(--red));
+    background: linear-gradient(
+        115deg,
+        var(--dark-red),
+        var(--red)
+    );
     color: white;
-    padding: 18px 16px;
-    border-bottom: 4px solid #252525;
+    border-bottom: 5px solid #252525;
 }
 
-.app-header-inner {
-    max-width: 760px;
+.header-inner {
+    max-width: 780px;
     margin: auto;
+    padding: 18px 15px;
 }
 
-.app-header h1 {
+.header-inner h1 {
     margin: 0;
     font-size: 21px;
 }
 
-.app-header p {
-    margin: 5px 0 0;
+.header-inner p {
+    margin: 4px 0 0;
     font-size: 12px;
     opacity: 0.9;
 }
 
+.version {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 3px 7px;
+    background: rgba(0,0,0,0.25);
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
 .container {
-    max-width: 760px;
+    width: 100%;
+    max-width: 780px;
     margin: auto;
-    padding: 14px;
+    padding: 13px;
 }
 
 .card {
-    background: var(--white);
-    border: 1px solid #d5d8dc;
-    border-radius: 6px;
-    margin-bottom: 14px;
+    margin-bottom: 13px;
     padding: 17px;
+    background: var(--white);
+    border: 1px solid #d2d5d8;
+    border-radius: 6px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.08);
 }
 
 .section-title {
-    color: var(--black);
-    font-size: 15px;
-    font-weight: bold;
-    margin-bottom: 15px;
+    margin-bottom: 14px;
     padding-bottom: 8px;
     border-bottom: 3px solid var(--red);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.section-note {
+    margin: -5px 0 13px;
+    color: var(--grey);
+    font-size: 11px;
 }
 
 label {
     display: block;
-    margin: 14px 0 6px;
+    margin: 13px 0 6px;
     font-size: 13px;
     font-weight: bold;
 }
@@ -96,8 +125,8 @@ label {
 }
 
 input,
-select,
-textarea {
+textarea,
+select {
     width: 100%;
     padding: 11px;
     border: 1px solid var(--border);
@@ -108,14 +137,14 @@ textarea {
 }
 
 input:focus,
-select:focus,
-textarea:focus {
+textarea:focus,
+select:focus {
     border-color: var(--red);
-    outline: 2px solid rgba(169,0,24,0.12);
+    outline: 2px solid rgba(166,0,24,0.12);
 }
 
 textarea {
-    min-height: 105px;
+    min-height: 110px;
     resize: vertical;
 }
 
@@ -132,8 +161,8 @@ textarea {
 }
 
 .type-button {
-    padding: 13px 10px;
-    border: 1px solid #9fa4aa;
+    min-height: 48px;
+    border: 1px solid #9fa4a9;
     border-radius: 4px;
     background: white;
     color: #333;
@@ -142,25 +171,24 @@ textarea {
 }
 
 .type-button.active {
-    background: var(--red);
     border-color: var(--red);
+    background: var(--red);
     color: white;
 }
 
-.member-panel {
+.group-panel {
     display: none;
-    margin-top: 12px;
-    padding: 12px;
-    background: #f6f7f8;
+    margin-top: 13px;
+    padding: 13px;
     border-left: 4px solid var(--red);
+    background: #f4f5f6;
 }
 
-.member-panel.show {
+.group-panel.show {
     display: block;
 }
 
-.member-label {
-    margin-top: 0;
+.member-number {
     color: var(--red);
 }
 
@@ -170,84 +198,97 @@ textarea {
     gap: 8px;
 }
 
-.qcdmse-option {
+.qcdmse-item {
     position: relative;
 }
 
-.qcdmse-option input {
+.qcdmse-item input {
     position: absolute;
+    width: 1px;
+    height: 1px;
     opacity: 0;
-    pointer-events: none;
 }
 
-.qcdmse-option label {
-    min-height: 73px;
+.qcdmse-item label {
+    min-height: 78px;
     margin: 0;
-    padding: 10px 6px;
-    border: 1px solid #aeb3b8;
+    padding: 9px 5px;
+    border: 1px solid #afb4b8;
     border-radius: 5px;
     background: #f8f8f8;
     text-align: center;
     cursor: pointer;
 }
 
-.qcdmse-option strong {
+.qcdmse-item strong {
     display: block;
-    margin-bottom: 3px;
     color: var(--red);
-    font-size: 22px;
+    font-size: 24px;
 }
 
-.qcdmse-option span {
+.qcdmse-item span {
     display: block;
-    color: #555;
+    color: #50555a;
     font-size: 11px;
 }
 
-.qcdmse-option input:checked + label {
-    background: var(--red);
+.qcdmse-item input:checked + label {
     border-color: var(--red);
+    background: var(--red);
     color: white;
-    box-shadow: 0 2px 6px rgba(169,0,24,0.25);
+    box-shadow: 0 2px 7px rgba(166,0,24,0.25);
 }
 
-.qcdmse-option input:checked + label strong,
-.qcdmse-option input:checked + label span {
+.qcdmse-item input:checked + label strong,
+.qcdmse-item input:checked + label span {
     color: white;
 }
 
-.photo-area {
+.photo-preview {
     min-height: 175px;
     margin-top: 8px;
-    border: 2px dashed #aeb3b8;
+    border: 2px dashed #aeb3b7;
     border-radius: 5px;
-    background: #f8f8f8;
+    background: #f7f7f7;
+    color: #74787c;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    color: #73777b;
     text-align: center;
 }
 
-.photo-area img {
-    display: block;
+.photo-preview img {
     width: 100%;
-    max-height: 300px;
+    max-height: 330px;
     object-fit: contain;
-    background: #222;
+    background: #252525;
 }
 
 .photo-input {
     margin-top: 8px;
     padding: 8px;
-    background: #fafafa;
+    background: #f8f8f8;
 }
 
-.photo-note {
-    margin: 5px 0 0;
-    color: #6f7479;
-    font-size: 11px;
+.photo-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-top: 7px;
+}
+
+.small-button {
+    min-height: 37px;
+    border: 1px solid #aeb3b7;
+    border-radius: 4px;
+    background: #eceeef;
+    color: #333;
+    cursor: pointer;
+}
+
+.remove-button {
+    color: #8b241e;
 }
 
 .button-grid {
@@ -257,8 +298,8 @@ textarea {
 }
 
 .main-button {
-    min-height: 46px;
-    padding: 11px;
+    min-height: 47px;
+    padding: 10px;
     border: 0;
     border-radius: 4px;
     color: white;
@@ -266,20 +307,1732 @@ textarea {
     cursor: pointer;
 }
 
-.primary {
-    background: var(--red);
+.main-button:disabled {
+    cursor: wait;
+    opacity: 0.6;
 }
 
-.secondary {
-    background: #404448;
-}
-
-.success {
+.save-button {
     background: var(--green);
 }
 
-.danger {
-    background: #8c332b;
+.preview-button {
+    background: var(--red);
 }
 
-.main-button
+.load-button {
+    background: #40464b;
+}
+
+.delete-button {
+    background: #8b302a;
+}
+
+.back-button {
+    background: #41464a;
+}
+
+.print-button {
+    background: var(--red);
+}
+
+.save-status {
+    min-height: 18px;
+    margin-top: 11px;
+    color: #62676b;
+    text-align: center;
+    font-size: 12px;
+}
+
+.storage-status {
+    margin-bottom: 10px;
+    padding: 8px;
+    border-left: 4px solid #888;
+    background: #f2f3f4;
+    font-size: 12px;
+}
+
+.storage-status.ready {
+    border-left-color: var(--green);
+}
+
+.storage-status.error {
+    border-left-color: #9c2c25;
+    color: #8b241e;
+}
+
+#previewPage {
+    display: none;
+}
+
+.preview-sheet {
+    padding: 18px;
+    border: 1px solid #8e9397;
+    background: white;
+}
+
+.preview-header {
+    margin: -18px -18px 18px;
+    padding: 15px;
+    background: var(--red);
+    color: white;
+}
+
+.preview-header h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.preview-header p {
+    margin: 4px 0 0;
+    font-size: 11px;
+}
+
+.preview-block {
+    margin-bottom: 15px;
+}
+
+.preview-block > strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #6a6f74;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.preview-value {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.preview-members {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.preview-qcdmse {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.category-tag {
+    padding: 5px 9px;
+    border-radius: 3px;
+    background: var(--red);
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.preview-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+}
+
+.preview-photo-box {
+    min-height: 165px;
+    border: 1px solid #d0d3d6;
+    background: #f3f3f3;
+    color: #74787c;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    text-align: center;
+}
+
+.preview-photo-box img {
+    width: 100%;
+    max-height: 310px;
+    object-fit: contain;
+}
+
+#toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 99;
+    min-width: 220px;
+    max-width: calc(100% - 25px);
+    padding: 11px 16px;
+    transform: translateX(-50%);
+    border-radius: 4px;
+    background: #202124;
+    color: white;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+
+#toast.show {
+    opacity: 1;
+}
+
+@media (max-width: 560px) {
+    .container {
+        padding: 9px;
+    }
+
+    .card {
+        padding: 14px;
+    }
+
+    .row,
+    .button-grid,
+    .preview-photos {
+        grid-template-columns: 1fr;
+    }
+
+    .qcdmse-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .app-header,
+    #formPage,
+    .preview-actions {
+        display: none !important;
+    }
+
+    #previewPage {
+        display: block !important;
+    }
+
+    .container {
+        max-width: none;
+        padding: 0;
+    }
+
+    .preview-sheet {
+        border: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="app-header">
+    <div class="header-inner">
+        <h1>Kaizen Submission System</h1>
+        <p>Continuous Improvement Submission</p>
+        <span class="version">VERSION 3.0</span>
+    </div>
+</header>
+
+<main class="container" id="formPage">
+
+    <div class="storage-status" id="storageStatus">
+        Preparing draft storage...
+    </div>
+
+    <section class="card">
+        <div class="section-title">
+            1. Submission Information
+        </div>
+
+        <label>
+            Kaizen Type <span class="required">*</span>
+        </label>
+
+        <div class="type-selector">
+            <button type="button"
+                    class="type-button active"
+                    id="individualButton">
+                Individual
+            </button>
+
+            <button type="button"
+                    class="type-button"
+                    id="groupButton">
+                Group
+            </button>
+        </div>
+
+        <div id="individualPanel">
+            <label for="individualName">
+                Name <span class="required">*</span>
+            </label>
+
+            <input id="individualName"
+                   type="text"
+                   autocomplete="name"
+                   placeholder="Enter employee name">
+        </div>
+
+        <div class="group-panel" id="groupPanel">
+
+            <label for="member1">
+                <span class="member-number">1.</span>
+                Group Leader
+                <span class="required">*</span>
+            </label>
+
+            <input id="member1"
+                   type="text"
+                   placeholder="Enter group leader name">
+
+            <label for="member2">
+                <span class="member-number">2.</span>
+                Group Member
+                <span class="required">*</span>
+            </label>
+
+            <input id="member2"
+                   type="text"
+                   placeholder="Enter second member name">
+
+            <label for="member3">
+                <span class="member-number">3.</span>
+                Group Member
+                <span class="required">*</span>
+            </label>
+
+            <input id="member3"
+                   type="text"
+                   placeholder="Enter third member name">
+
+        </div>
+
+        <div class="row">
+            <div>
+                <label for="employeeId">
+                    Employee ID
+                </label>
+
+                <input id="employeeId"
+                       type="text"
+                       placeholder="Example: HM009831">
+            </div>
+
+            <div>
+                <label for="department">
+                    Department
+                    <span class="required">*</span>
+                </label>
+
+                <input id="department"
+                       type="text"
+                       placeholder="Enter department">
+            </div>
+        </div>
+
+        <label for="kaizenTitle">
+            Kaizen Title <span class="required">*</span>
+        </label>
+
+        <input id="kaizenTitle"
+               type="text"
+               placeholder="Enter a short and specific title">
+
+        <label for="submissionDate">
+            Submission Date <span class="required">*</span>
+        </label>
+
+        <input id="submissionDate" type="date">
+    </section>
+
+    <section class="card">
+        <div class="section-title">
+            2. QCDMSE Category
+        </div>
+
+        <p class="section-note">
+            Select one or more categories affected by the Kaizen.
+        </p>
+
+        <div class="qcdmse-grid">
+
+            <div class="qcdmse-item">
+                <input type="checkbox"
+                       id="quality"
+                       value="Quality">
+
+                <label for="quality">
+                    <strong>Q</strong>
+                    <span>Quality</span>
+                </label>
+            </div>
+
+            <div class="qcdmse-item">
+                <input type="checkbox"
+                       id="cost"
+                       value="Cost">
+
+                <label for="cost">
+                    <strong>C</strong>
+                    <span>Cost</span>
+                </label>
+            </div>
+
+            <div class="qcdmse-item">
+                <input type="checkbox"
+                       id="delivery"
+                       value="Delivery">
+
+                <label for="delivery">
+                    <strong>D</strong>
+                    <span>Delivery</span>
+                </label>
+            </div>
+
+            <div class="qcdmse-item">
+                <input type="checkbox"
+                       id="morale"
+                       value="Morale">
+
+                <label for="morale">
+                    <strong>M</strong>
+                    <span>Morale</span>
+                </label>
+            </div>
+
+            <div class="qcdmse-item">
+                <input type="checkbox"
+                       id="safety"
+                       value="Safety">
+
+                <label for="safety">
+                    <strong>S</strong>
+                    <span>Safety</span>
+                </label>
+            </div>
+
+            <div class="qcdmse-item">
+                <input type="checkbox"
+                       id="environment"
+                       value="Environment">
+
+                <label for="environment">
+                    <strong>E</strong>
+                    <span>Environment</span>
+                </label>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="section-title">
+            3. Before Improvement
+        </div>
+
+        <label for="currentSituation">
+            Current Situation / Problem
+            <span class="required">*</span>
+        </label>
+
+        <textarea id="currentSituation"
+                  placeholder="Describe the current condition, issue, difficulty or waste identified..."></textarea>
+
+        <label>Before Photo</label>
+
+        <div class="photo-preview" id="beforePreview">
+            No before photo selected
+        </div>
+
+        <input class="photo-input"
+               id="beforeInput"
+               type="file"
+               accept="image/*"
+               capture="environment">
+
+        <div class="photo-actions">
+            <button type="button"
+                    class="small-button remove-button"
+                    id="removeBeforeButton">
+                Remove Before Photo
+            </button>
+
+            <button type="button"
+                    class="small-button"
+                    id="rotateBeforeButton">
+                Rotate Before Photo
+            </button>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="section-title">
+            4. Improvement / Countermeasure
+        </div>
+
+        <label for="improvement">
+            Improvement Details
+            <span class="required">*</span>
+        </label>
+
+        <textarea id="improvement"
+                  placeholder="Describe the improvement or countermeasure implemented..."></textarea>
+
+        <label>After Photo</label>
+
+        <div class="photo-preview" id="afterPreview">
+            No after photo selected
+        </div>
+
+        <input class="photo-input"
+               id="afterInput"
+               type="file"
+               accept="image/*"
+               capture="environment">
+
+        <div class="photo-actions">
+            <button type="button"
+                    class="small-button remove-button"
+                    id="removeAfterButton">
+                Remove After Photo
+            </button>
+
+            <button type="button"
+                    class="small-button"
+                    id="rotateAfterButton">
+                Rotate After Photo
+            </button>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="section-title">
+            5. Result and Benefits
+        </div>
+
+        <label for="resultBenefit">
+            Result / Benefit
+            <span class="required">*</span>
+        </label>
+
+        <textarea id="resultBenefit"
+                  placeholder="Describe improvements to quality, safety, productivity, cost, environment or work efficiency..."></textarea>
+
+        <div class="row">
+            <div>
+                <label for="saving">
+                    Estimated Saving (RM)
+                </label>
+
+                <input id="saving"
+                       type="number"
+                       min="0"
+                       step="0.01"
+                       inputmode="decimal"
+                       placeholder="0.00">
+            </div>
+
+            <div>
+                <label for="implementationDate">
+                    Implementation Date
+                </label>
+
+                <input id="implementationDate"
+                       type="date">
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="button-grid">
+
+            <button type="button"
+                    class="main-button save-button"
+                    id="saveDraftButton">
+                Save Draft
+            </button>
+
+            <button type="button"
+                    class="main-button preview-button"
+                    id="previewButton">
+                Preview Kaizen
+            </button>
+
+            <button type="button"
+                    class="main-button load-button"
+                    id="loadDraftButton">
+                Load Saved Draft
+            </button>
+
+            <button type="button"
+                    class="main-button delete-button"
+                    id="deleteDraftButton">
+                Delete Draft
+            </button>
+
+        </div>
+
+        <div class="save-status" id="saveStatus">
+            No draft saved during this session.
+        </div>
+    </section>
+
+</main>
+
+<section class="container" id="previewPage">
+
+    <div class="preview-sheet">
+
+        <div class="preview-header">
+            <h2>KAIZEN SUBMISSION</h2>
+            <p>Continuous Improvement Proposal</p>
+        </div>
+
+        <div class="row">
+
+            <div class="preview-block">
+                <strong>Kaizen Type</strong>
+                <div class="preview-value" id="previewType"></div>
+            </div>
+
+            <div class="preview-block">
+                <strong>Submission Date</strong>
+                <div class="preview-value" id="previewSubmissionDate"></div>
+            </div>
+
+        </div>
+
+        <div class="preview-block">
+            <strong>Member Name(s)</strong>
+            <div id="previewMembers"></div>
+        </div>
+
+        <div class="row">
+
+            <div class="preview-block">
+                <strong>Employee ID</strong>
+                <div class="preview-value" id="previewEmployeeId"></div>
+            </div>
+
+            <div class="preview-block">
+                <strong>Department</strong>
+                <div class="preview-value" id="previewDepartment"></div>
+            </div>
+
+        </div>
+
+        <div class="preview-block">
+            <strong>Kaizen Title</strong>
+            <div class="preview-value" id="previewTitle"></div>
+        </div>
+
+        <div class="preview-block">
+            <strong>QCDMSE</strong>
+            <div class="preview-qcdmse" id="previewQcdmse"></div>
+        </div>
+
+        <div class="preview-block">
+            <strong>Current Situation / Problem</strong>
+            <div class="preview-value" id="previewSituation"></div>
+        </div>
+
+        <div class="preview-block">
+            <strong>Improvement / Countermeasure</strong>
+            <div class="preview-value" id="previewImprovement"></div>
+        </div>
+
+        <div class="preview-photos">
+
+            <div class="preview-block">
+                <strong>Before</strong>
+
+                <div class="preview-photo-box"
+                     id="previewBefore">
+                    No photo
+                </div>
+            </div>
+
+            <div class="preview-block">
+                <strong>After</strong>
+
+                <div class="preview-photo-box"
+                     id="previewAfter">
+                    No photo
+                </div>
+            </div>
+
+        </div>
+
+        <div class="preview-block">
+            <strong>Result / Benefit</strong>
+            <div class="preview-value" id="previewResult"></div>
+        </div>
+
+        <div class="row">
+
+            <div class="preview-block">
+                <strong>Estimated Saving</strong>
+                <div class="preview-value" id="previewSaving"></div>
+            </div>
+
+            <div class="preview-block">
+                <strong>Implementation Date</strong>
+                <div class="preview-value"
+                     id="previewImplementationDate"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card preview-actions">
+
+        <div class="button-grid">
+
+            <button type="button"
+                    class="main-button back-button"
+                    id="backButton">
+                Back to Edit
+            </button>
+
+            <button type="button"
+                    class="main-button print-button"
+                    id="printButton">
+                Print / Save PDF
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+
+const DB_NAME = "KaizenSubmissionV3";
+const DB_VERSION = 1;
+const STORE_NAME = "drafts";
+const DRAFT_KEY = "activeKaizenDraft";
+
+let database = null;
+let kaizenType = "Individual";
+
+let beforeImage = "";
+let afterImage = "";
+
+let toastTimer = null;
+
+const today =
+    new Date().toISOString().split("T")[0];
+
+document.getElementById("submissionDate").value = today;
+document.getElementById("implementationDate").value = today;
+
+function byId(id) {
+    return document.getElementById(id);
+}
+
+function showToast(message) {
+    const toast = byId("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(function() {
+        toast.classList.remove("show");
+    }, 2400);
+}
+
+function updateStorageStatus(message, statusClass) {
+    const status = byId("storageStatus");
+
+    status.textContent = message;
+    status.className = "storage-status";
+
+    if (statusClass) {
+        status.classList.add(statusClass);
+    }
+}
+
+function openDatabase() {
+    return new Promise(function(resolve, reject) {
+
+        if (!window.indexedDB) {
+            reject(
+                new Error("IndexedDB is not supported.")
+            );
+
+            return;
+        }
+
+        const request =
+            indexedDB.open(DB_NAME, DB_VERSION);
+
+        request.onupgradeneeded = function(event) {
+            const db = event.target.result;
+
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+                db.createObjectStore(
+                    STORE_NAME,
+                    {
+                        keyPath: "id"
+                    }
+                );
+            }
+        };
+
+        request.onsuccess = function(event) {
+            database = event.target.result;
+
+            database.onversionchange = function() {
+                database.close();
+            };
+
+            resolve(database);
+        };
+
+        request.onerror = function() {
+            reject(
+                request.error ||
+                new Error("Unable to open database.")
+            );
+        };
+
+        request.onblocked = function() {
+            reject(
+                new Error("Database opening was blocked.")
+            );
+        };
+
+    });
+}
+
+function databasePut(record) {
+    return new Promise(function(resolve, reject) {
+
+        if (!database) {
+            reject(
+                new Error("Database is not ready.")
+            );
+
+            return;
+        }
+
+        const transaction =
+            database.transaction(
+                STORE_NAME,
+                "readwrite"
+            );
+
+        const store =
+            transaction.objectStore(STORE_NAME);
+
+        store.put(record);
+
+        transaction.oncomplete = function() {
+            resolve();
+        };
+
+        transaction.onerror = function() {
+            reject(
+                transaction.error ||
+                new Error("Unable to save draft.")
+            );
+        };
+
+        transaction.onabort = function() {
+            reject(
+                transaction.error ||
+                new Error("Saving was cancelled.")
+            );
+        };
+
+    });
+}
+
+function databaseGet() {
+    return new Promise(function(resolve, reject) {
+
+        if (!database) {
+            reject(
+                new Error("Database is not ready.")
+            );
+
+            return;
+        }
+
+        const transaction =
+            database.transaction(
+                STORE_NAME,
+                "readonly"
+            );
+
+        const store =
+            transaction.objectStore(STORE_NAME);
+
+        const request =
+            store.get(DRAFT_KEY);
+
+        request.onsuccess = function() {
+            resolve(request.result || null);
+        };
+
+        request.onerror = function() {
+            reject(
+                request.error ||
+                new Error("Unable to load draft.")
+            );
+        };
+
+    });
+}
+
+function databaseDelete() {
+    return new Promise(function(resolve, reject) {
+
+        if (!database) {
+            reject(
+                new Error("Database is not ready.")
+            );
+
+            return;
+        }
+
+        const transaction =
+            database.transaction(
+                STORE_NAME,
+                "readwrite"
+            );
+
+        const store =
+            transaction.objectStore(STORE_NAME);
+
+        store.delete(DRAFT_KEY);
+
+        transaction.oncomplete = function() {
+            resolve();
+        };
+
+        transaction.onerror = function() {
+            reject(
+                transaction.error ||
+                new Error("Unable to delete draft.")
+            );
+        };
+
+    });
+}
+
+function setKaizenType(type) {
+    kaizenType = type;
+
+    const isGroup = type === "Group";
+
+    byId("individualButton").classList.toggle(
+        "active",
+        !isGroup
+    );
+
+    byId("groupButton").classList.toggle(
+        "active",
+        isGroup
+    );
+
+    byId("individualPanel").style.display =
+        isGroup ? "none" : "block";
+
+    byId("groupPanel").classList.toggle(
+        "show",
+        isGroup
+    );
+}
+
+byId("individualButton").addEventListener(
+    "click",
+    function() {
+        setKaizenType("Individual");
+    }
+);
+
+byId("groupButton").addEventListener(
+    "click",
+    function() {
+        setKaizenType("Group");
+    }
+);
+
+function compressImage(file) {
+    return new Promise(function(resolve, reject) {
+
+        if (!file) {
+            reject(new Error("No file selected."));
+            return;
+        }
+
+        if (!file.type.startsWith("image/")) {
+            reject(new Error("File is not an image."));
+            return;
+        }
+
+        const fileReader = new FileReader();
+
+        fileReader.onload = function(event) {
+            const image = new Image();
+
+            image.onload = function() {
+                const maximumDimension = 1280;
+
+                let width = image.naturalWidth;
+                let height = image.naturalHeight;
+
+                if (
+                    width > maximumDimension ||
+                    height > maximumDimension
+                ) {
+                    const scale =
+                        Math.min(
+                            maximumDimension / width,
+                            maximumDimension / height
+                        );
+
+                    width = Math.round(width * scale);
+                    height = Math.round(height * scale);
+                }
+
+                const canvas =
+                    document.createElement("canvas");
+
+                canvas.width = width;
+                canvas.height = height;
+
+                const context =
+                    canvas.getContext("2d");
+
+                context.drawImage(
+                    image,
+                    0,
+                    0,
+                    width,
+                    height
+                );
+
+                const compressed =
+                    canvas.toDataURL(
+                        "image/jpeg",
+                        0.75
+                    );
+
+                resolve(compressed);
+            };
+
+            image.onerror = function() {
+                reject(
+                    new Error("Unable to decode image.")
+                );
+            };
+
+            image.src = event.target.result;
+        };
+
+        fileReader.onerror = function() {
+            reject(
+                new Error("Unable to read image file.")
+            );
+        };
+
+        fileReader.readAsDataURL(file);
+    });
+}
+
+function renderPhoto(containerId, imageData, emptyText) {
+    const container = byId(containerId);
+
+    if (!imageData) {
+        container.textContent = emptyText;
+        return;
+    }
+
+    const image = document.createElement("img");
+
+    image.src = imageData;
+    image.alt = "Kaizen photograph";
+
+    container.innerHTML = "";
+    container.appendChild(image);
+}
+
+async function handlePhotoSelection(event, type) {
+    const input = event.target;
+    const file = input.files[0];
+
+    if (!file) {
+        return;
+    }
+
+    showToast("Preparing photo...");
+
+    try {
+        const imageData =
+            await compressImage(file);
+
+        if (type === "before") {
+            beforeImage = imageData;
+
+            renderPhoto(
+                "beforePreview",
+                beforeImage,
+                "No before photo selected"
+            );
+        } else {
+            afterImage = imageData;
+
+            renderPhoto(
+                "afterPreview",
+                afterImage,
+                "No after photo selected"
+            );
+        }
+
+        showToast("Photo ready");
+    } catch (error) {
+        console.error(error);
+        showToast(error.message);
+    }
+}
+
+byId("beforeInput").addEventListener(
+    "change",
+    function(event) {
+        handlePhotoSelection(event, "before");
+    }
+);
+
+byId("afterInput").addEventListener(
+    "change",
+    function(event) {
+        handlePhotoSelection(event, "after");
+    }
+);
+
+function rotateImage(imageData) {
+    return new Promise(function(resolve, reject) {
+
+        if (!imageData) {
+            reject(new Error("No photo to rotate."));
+            return;
+        }
+
+        const image = new Image();
+
+        image.onload = function() {
+            const canvas =
+                document.createElement("canvas");
+
+            canvas.width = image.height;
+            canvas.height = image.width;
+
+            const context =
+                canvas.getContext("2d");
+
+            context.translate(
+                canvas.width / 2,
+                canvas.height / 2
+            );
+
+            context.rotate(Math.PI / 2);
+
+            context.drawImage(
+                image,
+                -image.width / 2,
+                -image.height / 2
+            );
+
+            resolve(
+                canvas.toDataURL(
+                    "image/jpeg",
+                    0.75
+                )
+            );
+        };
+
+        image.onerror = function() {
+            reject(
+                new Error("Unable to rotate photo.")
+            );
+        };
+
+        image.src = imageData;
+    });
+}
+
+byId("removeBeforeButton").addEventListener(
+    "click",
+    function() {
+        beforeImage = "";
+        byId("beforeInput").value = "";
+
+        renderPhoto(
+            "beforePreview",
+            "",
+            "No before photo selected"
+        );
+
+        showToast("Before photo removed");
+    }
+);
+
+byId("removeAfterButton").addEventListener(
+    "click",
+    function() {
+        afterImage = "";
+        byId("afterInput").value = "";
+
+        renderPhoto(
+            "afterPreview",
+            "",
+            "No after photo selected"
+        );
+
+        showToast("After photo removed");
+    }
+);
+
+byId("rotateBeforeButton").addEventListener(
+    "click",
+    async function() {
+        try {
+            beforeImage =
+                await rotateImage(beforeImage);
+
+            renderPhoto(
+                "beforePreview",
+                beforeImage,
+                "No before photo selected"
+            );
+
+            showToast("Before photo rotated");
+        } catch (error) {
+            showToast(error.message);
+        }
+    }
+);
+
+byId("rotateAfterButton").addEventListener(
+    "click",
+    async function() {
+        try {
+            afterImage =
+                await rotateImage(afterImage);
+
+            renderPhoto(
+                "afterPreview",
+                afterImage,
+                "No after photo selected"
+            );
+
+            showToast("After photo rotated");
+        } catch (error) {
+            showToast(error.message);
+        }
+    }
+);
+
+function getSelectedCategories() {
+    return Array.from(
+        document.querySelectorAll(
+            ".qcdmse-item input:checked"
+        )
+    ).map(function(input) {
+        return input.value;
+    });
+}
+
+function collectFormData() {
+    return {
+        id: DRAFT_KEY,
+        appVersion: "3.0",
+        updatedAt: new Date().toISOString(),
+
+        kaizenType: kaizenType,
+
+        individualName:
+            byId("individualName").value.trim(),
+
+        member1:
+            byId("member1").value.trim(),
+
+        member2:
+            byId("member2").value.trim(),
+
+        member3:
+            byId("member3").value.trim(),
+
+        employeeId:
+            byId("employeeId").value.trim(),
+
+        department:
+            byId("department").value.trim(),
+
+        kaizenTitle:
+            byId("kaizenTitle").value.trim(),
+
+        submissionDate:
+            byId("submissionDate").value,
+
+        qcdmse:
+            getSelectedCategories(),
+
+        currentSituation:
+            byId("currentSituation").value.trim(),
+
+        improvement:
+            byId("improvement").value.trim(),
+
+        resultBenefit:
+            byId("resultBenefit").value.trim(),
+
+        saving:
+            byId("saving").value,
+
+        implementationDate:
+            byId("implementationDate").value,
+
+        beforeImage: beforeImage,
+        afterImage: afterImage
+    };
+}
+
+function applyDraft(data) {
+    if (!data) {
+        showToast("No saved draft found");
+        return;
+    }
+
+    setKaizenType(
+        data.kaizenType || "Individual"
+    );
+
+    byId("individualName").value =
+        data.individualName || "";
+
+    byId("member1").value =
+        data.member1 || "";
+
+    byId("member2").value =
+        data.member2 || "";
+
+    byId("member3").value =
+        data.member3 || "";
+
+    byId("employeeId").value =
+        data.employeeId || "";
+
+    byId("department").value =
+        data.department || "";
+
+    byId("kaizenTitle").value =
+        data.kaizenTitle || "";
+
+    byId("submissionDate").value =
+        data.submissionDate || today;
+
+    byId("currentSituation").value =
+        data.currentSituation || "";
+
+    byId("improvement").value =
+        data.improvement || "";
+
+    byId("resultBenefit").value =
+        data.resultBenefit || "";
+
+    byId("saving").value =
+        data.saving || "";
+
+    byId("implementationDate").value =
+        data.implementationDate || today;
+
+    const selected =
+        Array.isArray(data.qcdmse)
+            ? data.qcdmse
+            : [];
+
+    document.querySelectorAll(
+        ".qcdmse-item input"
+    ).forEach(function(input) {
+        input.checked =
+            selected.includes(input.value);
+    });
+
+    beforeImage = data.beforeImage || "";
+    afterImage = data.afterImage || "";
+
+    renderPhoto(
+        "beforePreview",
+        beforeImage,
+        "No before photo selected"
+    );
+
+    renderPhoto(
+        "afterPreview",
+        afterImage,
+        "No after photo selected"
+    );
+
+    if (data.updatedAt) {
+        byId("saveStatus").textContent =
+            "Draft loaded from " +
+            new Date(data.updatedAt).toLocaleString();
+    } else {
+        byId("saveStatus").textContent =
+            "Draft loaded.";
+    }
+}
+
+byId("saveDraftButton").addEventListener(
+    "click",
+    async function() {
+        const button = byId("saveDraftButton");
+
+        if (!database) {
+            showToast("Draft storage is not ready");
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Saving...";
+
+        try {
+            const data = collectFormData();
+
+            await databasePut(data);
+
+            byId("saveStatus").textContent =
+                "Draft saved successfully at " +
+                new Date().toLocaleString();
+
+            showToast("Draft saved successfully");
+        } catch (error) {
+            console.error(error);
+
+            byId("saveStatus").textContent =
+                "Draft could not be saved.";
+
+            showToast(
+                "Unable to save draft: " +
+                error.message
+            );
+        } finally {
+            button.disabled = false;
+            button.textContent = "Save Draft";
+        }
+    }
+);
+
+byId("loadDraftButton").addEventListener(
+    "click",
+    async function() {
+        try {
+            const draft = await databaseGet();
+
+            if (!draft) {
+                showToast("No saved draft found");
+                return;
+            }
+
+            applyDraft(draft);
+            showToast("Draft loaded successfully");
+        } catch (error) {
+            console.error(error);
+
+            showToast(
+                "Unable to load draft: " +
+                error.message
+            );
+        }
+    }
+);
+
+byId("deleteDraftButton").addEventListener(
+    "click",
+    async function() {
+        const confirmed = window.confirm(
+            "Delete the saved Kaizen draft from this device?"
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        try {
+            await databaseDelete();
+
+            byId("saveStatus").textContent =
+                "Saved draft deleted.";
+
+            showToast("Saved draft deleted");
+        } catch (error) {
+            console.error(error);
+
+            showToast(
+                "Unable to delete draft: " +
+                error.message
+            );
+        }
+    }
+);
+
+function validateForm(data) {
+    if (
+        data.kaizenType === "Individual" &&
+        !data.individualName
+    ) {
+        showToast("Please enter the individual name");
+        return false;
+    }
+
+    if (
+        data.kaizenType === "Group" &&
+        (
+            !data.member1 ||
+            !data.member2 ||
+            !data.member3
+        )
+    ) {
+        showToast("Please enter all 3 group members");
+        return false;
+    }
+
+    if (!data.department) {
+        showToast("Please enter the department");
+        return false;
+    }
+
+    if (!data.kaizenTitle) {
+        showToast("Please enter the Kaizen title");
+        return false;
+    }
+
+    if (data.qcdmse.length === 0) {
+        showToast(
+            "Please select at least one QCDMSE category"
+        );
+
+        return false;
+    }
+
+    if (!data.currentSituation) {
+        showToast(
+            "Please describe the current situation"
+        );
+
+        return false;
+    }
+
+    if (!data.improvement) {
+        showToast(
+            "Please describe the improvement"
+        );
+
+        return false;
+    }
+
+    if (!data.resultBenefit) {
+        showToast(
+            "Please describe the result or benefit"
+        );
+
+        return false;
+    }
+
+    return true;
+}
+
+function safeText(value) {
+    return value || "-";
+}
+
+function escapeHtml(value) {
+    return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+}
+
+function renderPreviewPhoto(
+    containerId,
+    imageData
+) {
+    const container = byId(containerId);
+
+    if (!imageData) {
+        container.textContent = "No photo";
+        return;
+    }
+
+    const image = document.createElement("img");
+
+    image.src = imageData;
+    image.alt = "Kaizen preview photograph";
+
+    container.innerHTML = "";
+    container.appendChild(image);
+}
+
+function showPreview(data) {
+    byId("previewType").textContent =
+        data.kaizenType;
+
+    byId("previewSubmissionDate").textContent =
+        safeText(data.submissionDate);
+
+    byId("previewEmployeeId").textContent =
+        safeText(data.employeeId);
+
+    byId("previewDepartment").textContent =
+        safeText(data.department);
+
+    byId("previewTitle").textContent =
+        safeText(data.kaizenTitle);
+
+    byId("previewSituation").textContent =
+        safeText(data.currentSituation);
+
+    byId("previewImprovement").textContent =
+        safeText(data.improvement);
+
+    byId("previewResult").textContent =
+        safeText(data.resultBenefit);
+
+    byId("previewImplementationDate").textContent =
+        safeText(data.implementationDate);
+
+    const savingNumber =
+        Number(data.saving || 0);
+
+    byId("previewSaving").textContent =
+        "RM " +
+        savingNumber.toLocaleString(
+            "en-MY",
+            {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }
+        );
+
+    const memberContainer =
+        byId("previewMembers");
+
+    if (data.kaizenType === "Individual") {
+        memberContainer.textContent =
+            safeText(data.individualName);
+    } else {
+        memberContainer.innerHTML =
+            '<ol class="preview-members">' +
+            "<li>" +
+            escapeHtml(data.member1) +
+            "</li>" +
+            "<li>" +
+            escapeHtml(data.member2) +
+            "</li>" +
+            "<li>" +
+            escapeHtml(data.member3) +
+            "</li>" +
+            "</ol>";
+    }
+
+    const categoryContainer =
+        byId("previewQcdmse");
+
+    categoryContainer.innerHTML =
+        data.qcdmse.map(function(category) {
+            return (
+                '<span class="category-tag">' +
+                escapeHtml(category) +
+                "</span>"
+            );
+        }).join("");
+
+    renderPreviewPhoto(
+        "previewBefore",
+        data.beforeImage
+    );
+
+    renderPreviewPhoto(
+        "previewAfter",
+        data.afterImage
+    );
+
+    byId("formPage").style.display = "none";
+    byId("previewPage").style.display = "block";
+
+    window.scrollTo(0, 0);
+}
+
+byId("previewButton").addEventListener(
+    "click",
+    function() {
+        const data = collectFormData();
+
+        if (!validateForm(data)) {
+            return;
+        }
+
+        showPreview(data);
+    }
+);
+
+byId("backButton").addEventListener(
+    "click",
+    function() {
+        byId("previewPage").style.display =
+            "none";
+
+        byId("formPage").style.display =
+            "block";
+
+        window.scrollTo(0, 0);
+    }
+);
+
+byId("printButton").addEventListener(
+    "click",
+    function() {
+        window.print();
+    }
+);
+
+async function initialiseApplication() {
+    try {
+        await openDatabase();
+
+        updateStorageStatus(
+            "Draft storage is ready on this device.",
+            "ready"
+        );
+
+        const existingDraft =
+            await databaseGet();
+
+        if (existingDraft) {
+            byId("saveStatus").textContent =
+                "A saved draft is available. Press Load Saved Draft.";
+        }
+    } catch (error) {
+        console.error(error);
+
+        updateStorageStatus(
+            "Draft storage is unavailable: " +
+            error.message,
+            "error"
+        );
+
+        showToast("Draft storage is unavailable");
+    }
+}
+
+initialiseApplication();
+</script>
+
+</body>
+</html>
